@@ -1,5 +1,3 @@
-// Auto-generated catalogue database with 421 products from orolaminado18.com
-// Enriched with real authentic descriptions, features, technical specifications, and November 2026 releases
 const PRODUCTS_DATA = [
   {
     "id": "prod_1",
@@ -32,7 +30,7 @@ const PRODUCTS_DATA = [
     },
     "availability": "disponible",
     "stock": 8,
-    "hidden": true
+    "hidden": false
   },
   {
     "id": "prod_2",
@@ -14116,7 +14114,7 @@ const PRODUCTS_DATA = [
     "price": 170000,
     "metal": "oro-laminado",
     "metalName": "Oro Laminado 18K",
-    "collection": "sets-oro-laminado",
+    "collection": "sets",
     "collectionName": "Sets",
     "images": [
       "https://cdn.shopify.com/s/files/1/0672/2840/1851/files/caracoltresg.webp?v=1795458817",
@@ -14146,7 +14144,7 @@ const PRODUCTS_DATA = [
     "price": 190000,
     "metal": "oro-laminado",
     "metalName": "Oro Laminado 18K",
-    "collection": "tobilleras-oro-l",
+    "collection": "tobilleras-oro-laminado",
     "collectionName": "Tobilleras",
     "images": [
       "https://cdn.shopify.com/s/files/1/0672/2840/1851/files/IMG_3665.jpg?v=1795207353",
@@ -14177,7 +14175,7 @@ const PRODUCTS_DATA = [
     "price": 40000,
     "metal": "oro-laminado",
     "metalName": "Oro Laminado 18K",
-    "collection": "balineria-insumos-oro-l",
+    "collection": "balineria",
     "collectionName": "Balinería e Insumos",
     "images": [
       "https://cdn.shopify.com/s/files/1/0672/2840/1851/files/7472.jpg?v=1795108104"
@@ -14206,7 +14204,7 @@ const PRODUCTS_DATA = [
     "price": 55000,
     "metal": "oro-laminado",
     "metalName": "Oro Laminado 18K",
-    "collection": "balineria-insumos-oro-l",
+    "collection": "balineria",
     "collectionName": "Balinería e Insumos",
     "images": [
       "https://cdn.shopify.com/s/files/1/0672/2840/1851/files/7473.jpg?v=1795108002"
@@ -14235,7 +14233,7 @@ const PRODUCTS_DATA = [
     "price": 80000,
     "metal": "oro-laminado",
     "metalName": "Oro Laminado 18K",
-    "collection": "balineria-insumos-oro-l",
+    "collection": "balineria",
     "collectionName": "Balinería e Insumos",
     "images": [
       "https://cdn.shopify.com/s/files/1/0672/2840/1851/files/7475.jpg?v=1794955630"
@@ -14264,7 +14262,7 @@ const PRODUCTS_DATA = [
     "price": 120000,
     "metal": "oro-laminado",
     "metalName": "Oro Laminado 18K",
-    "collection": "tobilleras-oro-l",
+    "collection": "tobilleras-oro-laminado",
     "collectionName": "Tobilleras",
     "images": [
       "https://cdn.shopify.com/s/files/1/0672/2840/1851/files/7474..jpg?v=1794955293",
@@ -14294,7 +14292,7 @@ const PRODUCTS_DATA = [
     "price": 60000,
     "metal": "oro-laminado",
     "metalName": "Oro Laminado 18K",
-    "collection": "dijes-oro-l",
+    "collection": "dijes-oro-laminado",
     "collectionName": "Dijes",
     "images": [
       "https://cdn.shopify.com/s/files/1/0672/2840/1851/files/7477....jpg?v=1794954761",
@@ -14356,7 +14354,7 @@ const PRODUCTS_DATA = [
     "price": 150000,
     "metal": "oro-laminado",
     "metalName": "Oro Laminado 18K",
-    "collection": "sets-oro-laminado",
+    "collection": "sets",
     "collectionName": "Sets",
     "images": [
       "https://cdn.shopify.com/s/files/1/0672/2840/1851/files/setesvenecianadmini.webp?v=1794872291",
@@ -14388,7 +14386,7 @@ const PRODUCTS_DATA = [
     "price": 2000000,
     "metal": "oro-laminado",
     "metalName": "Oro Laminado 18K",
-    "collection": "balineria-insumos-oro-l",
+    "collection": "balineria",
     "collectionName": "Balinería e Insumos",
     "images": [
       "https://cdn.shopify.com/s/files/1/0672/2840/1851/files/panonavidad.jpg?v=1794865291",
@@ -14415,6 +14413,6 @@ const PRODUCTS_DATA = [
   }
 ];
 
-if (typeof module !== "undefined" && module.exports) {
-  module.exports = { PRODUCTS_DATA };
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = PRODUCTS_DATA;
 }
