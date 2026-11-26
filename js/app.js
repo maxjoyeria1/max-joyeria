@@ -1806,6 +1806,16 @@ window.saveGoogleSheetConfig = async function(event) {
   await syncGoogleSheetPrices(true);
 };
 
+function normalizeCategory(str) {
+  return (str || '')
+    .toString()
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]/g, '')
+    .trim();
+}
+
 window.syncGoogleSheetPrices = async function(isManual = false) {
   const sheetId = getGoogleSheetId();
   if (!sheetId) {
@@ -1817,18 +1827,58 @@ window.syncGoogleSheetPrices = async function(isManual = false) {
   const match = sheetId.match(/\/d\/([a-zA-Z0-9-_]+)/);
   if (match) cleanId = match[1];
 
-  const url = `https://docs.google.com/spreadsheets/d/${cleanId}/gviz/tq?tqx=out:csv&t=${Date.now()}`;
+  const mainUrl = `https://docs.google.com/spreadsheets/d/${cleanId}/gviz/tq?tqx=out:csv&t=${Date.now()}`;
+  const catUrl = `https://docs.google.com/spreadsheets/d/${cleanId}/gviz/tq?tqx=out:csv&sheet=CATEGORIAS&t=${Date.now()}`;
 
   try {
-    const res = await fetch(url, { cache: 'no-store' });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const csvText = await res.text();
+    const [mainResResult, catResResult] = await Promise.allSettled([
+      fetch(mainUrl, { cache: 'no-store' }),
+      fetch(catUrl, { cache: 'no-store' })
+    ]);
+
+    if (mainResResult.status !== 'fulfilled' || !mainResResult.value.ok) {
+      throw new Error(`HTTP ${mainResResult.value ? mainResResult.value.status : 'Error'}`);
+    }
+
+    const csvText = await mainResResult.value.text();
     const rows = parseCSV(csvText);
     if (!rows || rows.length < 2) throw new Error('El archivo CSV está vacío.');
 
-    // Normalize headers
+    // Set of hidden categories
+    const hiddenCategories = new Set();
+
+    // 1. Process dedicated "CATEGORIAS" tab if present
+    if (catResResult.status === 'fulfilled' && catResResult.value.ok) {
+      try {
+        const catCsv = await catResResult.value.text();
+        const catRows = parseCSV(catCsv);
+        if (catRows && catRows.length > 1) {
+          const catHeaders = catRows[0].map(h => (h || '').toUpperCase().trim());
+          const hasSkuHeader = catHeaders.some(h => h.includes('REF') || h.includes('SKU'));
+          const catColIdx = catHeaders.findIndex(h => h.includes('CAT'));
+          const visColIdx = catHeaders.findIndex(h => h.includes('VISIB') || h.includes('ESTADO') || h.includes('ACTIVO'));
+
+          // Only process if it is a genuine CATEGORIAS tab (not fallback to main sheet)
+          if (!hasSkuHeader && catColIdx !== -1 && visColIdx !== -1) {
+            for (let c = 1; c < catRows.length; c++) {
+              const crow = catRows[c];
+              const cName = crow[catColIdx];
+              const cVis = (crow[visColIdx] || '').toUpperCase().trim();
+              if (cName && (cVis === 'NO' || cVis === 'OCULTO' || cVis === 'FALSE' || cVis === '0')) {
+                hiddenCategories.add(normalizeCategory(cName));
+              }
+            }
+          }
+        }
+      } catch (catErr) {
+        console.warn('Error reading CATEGORIAS tab:', catErr);
+      }
+    }
+
+    // 2. Normalize main sheet headers
     const rawHeaders = rows[0].map(h => (h || '').toUpperCase().trim());
     let skuIdx = rawHeaders.findIndex(h => h.includes('REF') || h.includes('SKU'));
+    let catMainIdx = rawHeaders.findIndex(h => h.includes('CAT'));
     let priceIdx = rawHeaders.findIndex(h => h.includes('VENTA') || h.includes('PUBLICO'));
     if (priceIdx === -1) {
       priceIdx = rawHeaders.findIndex(h => h.includes('PRECIO'));
@@ -1844,8 +1894,21 @@ window.syncGoogleSheetPrices = async function(isManual = false) {
 
     for (let i = 1; i < rows.length; i++) {
       const row = rows[i];
-      const sku = (row[skuIdx] || '').trim().toLowerCase();
+      const rawSku = (row[skuIdx] || '').trim();
+      const sku = rawSku.toLowerCase();
       if (!sku) continue;
+
+      const v = visIdx !== -1 ? (row[visIdx] || '').toUpperCase().trim() : '';
+
+      // Check if this row is a category visibility directive in the main sheet (e.g. CAT:Aretes or CATEGORIA)
+      if (sku.startsWith('cat:') || sku.startsWith('categoria:') || sku === 'todos' || sku === 'categoria') {
+        const catFromSku = rawSku.replace(/^cat(egoria)?:\s*/i, '').trim();
+        const targetCat = catFromSku || (catMainIdx !== -1 ? row[catMainIdx] : '');
+        if (targetCat && (v === 'NO' || v === 'OCULTO' || v === 'FALSE' || v === '0')) {
+          hiddenCategories.add(normalizeCategory(targetCat));
+        }
+        continue;
+      }
 
       const rawPrice = (row[priceIdx] || '').replace(/[^0-9]/g, '');
       const priceNum = parseInt(rawPrice, 10);
@@ -1862,18 +1925,27 @@ window.syncGoogleSheetPrices = async function(isManual = false) {
         else if (a.includes('disponib')) override.availability = 'disponible';
       }
 
-      if (visIdx !== -1 && row[visIdx]) {
-        const v = row[visIdx].toUpperCase().trim();
-        if (v === 'NO' || v === 'OCULTO' || v === 'FALSE') override.hidden = true;
-        else if (v === 'SI' || v === 'ACTIVO' || v === 'TRUE') override.hidden = false;
+      if (v) {
+        if (v === 'NO' || v === 'OCULTO' || v === 'FALSE' || v === '0') override.hidden = true;
+        else if (v === 'SI' || v === 'ACTIVO' || v === 'TRUE' || v === '1') override.hidden = false;
       }
 
       activeSheetOverrides[sku] = override;
     }
 
-    // Apply to PRODUCTS_DATA
+    // 3. Apply to PRODUCTS_DATA
     PRODUCTS_DATA.forEach(p => {
       const k = (p.sku || '').toLowerCase().trim();
+      const pCat = normalizeCategory(p.collectionName || p.categoryLabel || '');
+
+      // Check category-level visibility
+      if (hiddenCategories.has(pCat)) {
+        p.hidden = true;
+      } else {
+        p.hidden = false;
+      }
+
+      // Check item-level overrides
       if (activeSheetOverrides[k]) {
         const o = activeSheetOverrides[k];
         if (typeof o.price === 'number') {
@@ -1881,20 +1953,26 @@ window.syncGoogleSheetPrices = async function(isManual = false) {
           updatedCount++;
         }
         if (o.availability) p.availability = o.availability;
-        if (typeof o.hidden === 'boolean') p.hidden = o.hidden;
+        if (typeof o.hidden === 'boolean') {
+          // If the entire category is hidden, keep it hidden; otherwise apply item-level visibility
+          p.hidden = hiddenCategories.has(pCat) ? true : o.hidden;
+        }
       }
     });
 
     renderProducts();
+    renderSubcategoryPills();
     updateGoogleSheetStatusUI();
 
     const bannerText = document.getElementById('sheetStatusText');
     if (bannerText) {
-      bannerText.innerHTML = `🟢 Conectado: ${updatedCount} precios alimentados desde Google Sheets`;
+      const catCountMsg = hiddenCategories.size > 0 ? ` (${hiddenCategories.size} categorías ocultas)` : '';
+      bannerText.innerHTML = `🟢 Conectado: ${updatedCount} precios sincronizados${catCountMsg}`;
     }
 
     if (isManual) {
-      showAdminToast(`✓ ¡Sincronizado! ${updatedCount} precios actualizados en vivo desde Google Sheets.`);
+      const catToast = hiddenCategories.size > 0 ? ` y ${hiddenCategories.size} categorías ocultas.` : '.';
+      showAdminToast(`✓ ¡Sincronizado! ${updatedCount} precios actualizados${catToast}`);
     }
   } catch (err) {
     console.warn('Google Sheets sync error:', err);
