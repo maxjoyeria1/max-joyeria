@@ -665,25 +665,29 @@
       <!-- Live Results Box (Dynamic) -->
       <div id="supplierScrapeResults" style="display: none;">
         <!-- Status summary pills -->
-        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px;">
-          <div style="background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: 12px; text-align: center;">
-            <div style="font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase;">Total Proveedor</div>
-            <div id="scrapeTotalCount" style="font-size: 1.3rem; font-weight: 700; color: var(--text-primary); margin-top: 2px;">0</div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin-bottom: 16px;">
+          <div style="background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: 10px 8px; text-align: center;">
+            <div style="font-size: 0.68rem; color: var(--text-muted); text-transform: uppercase;">Total Proveedor</div>
+            <div id="scrapeTotalCount" style="font-size: 1.2rem; font-weight: 700; color: var(--text-primary); margin-top: 2px;">0</div>
           </div>
-          <div style="background: rgba(16, 185, 129, 0.1); border: 1px solid #10b981; border-radius: var(--radius-sm); padding: 12px; text-align: center;">
-            <div style="font-size: 0.72rem; color: #10b981; text-transform: uppercase; font-weight: 700;">Nuevas Joyas</div>
-            <div id="scrapeNewCount" style="font-size: 1.3rem; font-weight: 700; color: #10b981; margin-top: 2px;">0</div>
+          <div style="background: rgba(16, 185, 129, 0.1); border: 1px solid #10b981; border-radius: var(--radius-sm); padding: 10px 8px; text-align: center;">
+            <div style="font-size: 0.68rem; color: #10b981; text-transform: uppercase; font-weight: 700;">🟢 Nuevas</div>
+            <div id="scrapeNewCount" style="font-size: 1.2rem; font-weight: 700; color: #10b981; margin-top: 2px;">0</div>
           </div>
-          <div style="background: rgba(245, 158, 11, 0.1); border: 1px solid #f59e0b; border-radius: var(--radius-sm); padding: 12px; text-align: center;">
-            <div style="font-size: 0.72rem; color: #f59e0b; text-transform: uppercase; font-weight: 700;">Precios Modificados</div>
-            <div id="scrapePriceDiffCount" style="font-size: 1.3rem; font-weight: 700; color: #f59e0b; margin-top: 2px;">0</div>
+          <div style="background: rgba(245, 158, 11, 0.1); border: 1px solid #f59e0b; border-radius: var(--radius-sm); padding: 10px 8px; text-align: center;">
+            <div style="font-size: 0.68rem; color: #f59e0b; text-transform: uppercase; font-weight: 700;">🟡 Precios Dif.</div>
+            <div id="scrapePriceDiffCount" style="font-size: 1.2rem; font-weight: 700; color: #f59e0b; margin-top: 2px;">0</div>
+          </div>
+          <div style="background: rgba(239, 68, 68, 0.1); border: 1px solid #ef4444; border-radius: var(--radius-sm); padding: 10px 8px; text-align: center;">
+            <div style="font-size: 0.68rem; color: #ef4444; text-transform: uppercase; font-weight: 700;">🔴 Descontinuadas</div>
+            <div id="scrapeMissingCount" style="font-size: 1.2rem; font-weight: 700; color: #ef4444; margin-top: 2px;">0</div>
           </div>
         </div>
 
         <!-- Scrollable list of new items -->
         <div style="margin-bottom: 16px;">
           <label style="display: block; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; color: var(--text-muted); margin-bottom: 8px;">
-            Nuevos Productos Encontrados:
+            Novedades y Cambios Encontrados:
           </label>
           <div id="scrapeNewItemsList" style="max-height: 220px; overflow-y: auto; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); background: var(--bg-secondary); padding: 8px;">
             <!-- Rendered by JS -->
@@ -692,15 +696,15 @@
 
         <!-- Download & Commit Options -->
         <div style="display: flex; flex-direction: column; gap: 8px;">
-          <button type="button" onclick="integrateScrapedItemsToWeb()" class="btn-luxury-primary" style="justify-content: center; padding: 12px;">
-            <span>📥 Integrar Nuevas Joyas al Catálogo en Vivo</span>
+          <button type="button" onclick="copyAlertsForGoogleSheet()" class="btn-luxury-primary" style="justify-content: center; padding: 12px; background: linear-gradient(135deg, #d97706 0%, #b45309 100%);">
+            <span>📋 Copiar Alertas para Google Sheets (Pestaña ALERTAS)</span>
           </button>
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
-            <button type="button" onclick="exportUpdatedProductsJs()" class="btn-admin-action" style="padding: 10px; justify-content: center; background: rgba(16, 185, 129, 0.15); border: 1px solid #10b981; color: #10b981;">
-              💾 Descargar products.js (GitHub)
+            <button type="button" onclick="integrateScrapedItemsToWeb()" class="btn-admin-action" style="padding: 10px; justify-content: center; background: rgba(16, 185, 129, 0.15); border: 1px solid #10b981; color: #10b981;">
+              📥 Integrar al Catálogo Web
             </button>
-            <button type="button" onclick="downloadUpdatedGoogleSheetCsv()" class="btn-admin-action" style="padding: 10px; justify-content: center; background: rgba(59, 130, 246, 0.15); border: 1px solid #3b82f6; color: #60a5fa;">
-              📊 Exportar CSV para Google Sheets
+            <button type="button" onclick="downloadAlertsCsv()" class="btn-admin-action" style="padding: 10px; justify-content: center; background: rgba(59, 130, 246, 0.15); border: 1px solid #3b82f6; color: #60a5fa;">
+              📊 Descargar Alertas (.csv)
             </button>
           </div>
         </div>
