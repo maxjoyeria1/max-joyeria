@@ -2186,6 +2186,12 @@ function renderScrapeResultsUI(data) {
   if (diffCountEl) diffCountEl.textContent = data.priceChanges ? data.priceChanges.length : 0;
   if (missingCountEl) missingCountEl.textContent = data.missingItems ? data.missingItems.length : 0;
 
+  const copyNewBtnText = document.getElementById('btnCopyNewItemsText');
+  if (copyNewBtnText) {
+    const count = data.newItems ? data.newItems.length : 0;
+    copyNewBtnText.textContent = `➕ 2. Copiar ${count} Nuevas Joyas para 'Precios Max Joyería'`;
+  }
+
   if (listEl) {
     const hasNew = data.newItems && data.newItems.length > 0;
     const hasDiff = data.priceChanges && data.priceChanges.length > 0;
@@ -2310,6 +2316,74 @@ window.copyAlertsForGoogleSheet = function() {
     });
   } else {
     prompt('Copia manualmente las alertas seleccionando el texto abajo:', tsvText);
+  }
+};
+
+function inferCategoryFromTitle(title) {
+  const t = (title || '').toLowerCase();
+  if (t.includes('arete') || t.includes('topo') || t.includes('candonga') || t.includes('arracada')) return 'Aretes';
+  if (t.includes('cadena') || t.includes('collar') || t.includes('gargantilla') || t.includes('rosario')) {
+    if (t.includes('hombre') || t.includes('caballero') || t.includes('cartier') || t.includes('militar')) return 'Cadenas Hombre';
+    return 'Cadenas Mujer';
+  }
+  if (t.includes('dije') || t.includes('cruz') || t.includes('medalla') || t.includes('letra') || t.includes('placa')) return 'Dijes';
+  if (t.includes('pulsera') || t.includes('manilla')) return 'Pulseras';
+  if (t.includes('brazalete') || t.includes('semanario') || t.includes('torque') || t.includes('esclava')) return 'Brazaletes';
+  if (t.includes('anillo') || t.includes('churumbela') || t.includes('solitario') || t.includes('sortija')) return 'Anillos';
+  if (t.includes('set') || t.includes('juego') || t.includes('conjunto') || t.includes('+')) return 'Sets';
+  if (t.includes('aro')) return 'Aros';
+  if (t.includes('tobillera')) return 'Tobilleras';
+  if (t.includes('balin') || t.includes('herraje') || t.includes('insumo') || t.includes('neopreno')) return 'Balinería e Insumos';
+  if (t.includes('estuche') || t.includes('caja') || t.includes('bolsa')) return 'Empaques';
+  return 'Aretes';
+}
+
+window.copyNewItemsForPreciosSheet = function() {
+  if (!latestScrapedSupplierData || !latestScrapedSupplierData.newItems || latestScrapedSupplierData.newItems.length === 0) {
+    alert('No hay productos nuevos detectados en el último escaneo.');
+    return;
+  }
+
+  const existingSkus = new Set(PRODUCTS_DATA.map(p => (p.sku || '').toLowerCase().trim()));
+  const rows = [];
+
+  latestScrapedSupplierData.newItems.forEach(item => {
+    const sku = (item.sku || '').trim();
+    if (existingSkus.has(sku.toLowerCase())) return;
+
+    const title = (item.title || '').replace(/\t|\n/g, ' ').trim();
+    const cat = inferCategoryFromTitle(title);
+    const pBuy = item.p_buy || 0;
+    const pSell = item.p_sell || Math.round(pBuy * 1.35);
+    const pMargin = pSell - pBuy;
+
+    // 8 columns matching 'Precios Max Joyería':
+    rows.push([
+      sku,
+      title,
+      cat,
+      `$ ${pBuy.toLocaleString('es-CO')}`,
+      `$ ${pSell.toLocaleString('es-CO')}`,
+      `$ ${pMargin.toLocaleString('es-CO')}`,
+      'Disponible',
+      'SI'
+    ].join('\t'));
+  });
+
+  if (rows.length === 0) {
+    alert('Todos los productos detectados ya existen en tu catálogo.');
+    return;
+  }
+
+  const tsvText = rows.join('\n');
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(tsvText).then(() => {
+      showAdminToast(`✓ ¡${rows.length} productos nuevos copiados! Ve a 'Precios Max Joyería', baja a la primera fila vacía y presiona Ctrl+V.`);
+    }).catch(() => {
+      prompt('Copia los productos seleccionando el texto abajo:', tsvText);
+    });
+  } else {
+    prompt('Copia los productos seleccionando el texto abajo:', tsvText);
   }
 };
 
