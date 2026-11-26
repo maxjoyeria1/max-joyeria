@@ -1874,14 +1874,27 @@ window.syncGoogleSheetPrices = async function(isManual = false) {
         const catCsv = await catResResult.value.text();
         const catRows = parseCSV(catCsv);
         if (catRows && catRows.length > 1) {
-          const catHeaders = catRows[0].map(h => (h || '').toUpperCase().trim());
-          const hasSkuHeader = catHeaders.some(h => h.includes('REF') || h.includes('SKU'));
-          const catColIdx = catHeaders.findIndex(h => h.includes('CAT'));
-          const visColIdx = catHeaders.findIndex(h => h.includes('VISIB') || h.includes('ESTADO') || h.includes('ACTIVO'));
+          let headerRowIdx = -1;
+          let catColIdx = -1;
+          let visColIdx = -1;
 
-          // Only process if it is a genuine CATEGORIAS tab (not fallback to main sheet)
-          if (!hasSkuHeader && catColIdx !== -1 && visColIdx !== -1) {
-            for (let c = 1; c < catRows.length; c++) {
+          for (let r = 0; r < Math.min(5, catRows.length); r++) {
+            const hRow = catRows[r].map(h => (h || '').toUpperCase().trim());
+            const hasSku = hRow.some(h => h.includes('REF') || h.includes('SKU'));
+            if (hasSku) continue; // Skip if it fell back to main products sheet
+
+            const cIdx = hRow.findIndex(h => h === 'CATEGORIA' || h.startsWith('CAT'));
+            const vIdx = hRow.findIndex((h, idx) => (h.includes('VISIB') || h.includes('ESTADO') || h.includes('ACTIVO')) && idx !== cIdx);
+            if (cIdx !== -1 && vIdx !== -1) {
+              headerRowIdx = r;
+              catColIdx = cIdx;
+              visColIdx = vIdx;
+              break;
+            }
+          }
+
+          if (headerRowIdx !== -1) {
+            for (let c = headerRowIdx + 1; c < catRows.length; c++) {
               const crow = catRows[c];
               const cName = crow[catColIdx];
               const cVis = (crow[visColIdx] || '').toUpperCase().trim();
