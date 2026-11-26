@@ -1707,9 +1707,14 @@ function initBackToTop() {
 
 let activeSheetOverrides = {};
 let latestScrapedSupplierData = null;
+const DEFAULT_GOOGLE_SHEET_ID = '1tmM2R5nQKL2R2QYlMaY-ZkeGt3hliVUt';
+
+function getGoogleSheetId() {
+  return (localStorage.getItem('max_joyeria_sheet_id') || DEFAULT_GOOGLE_SHEET_ID || '').trim();
+}
 
 function initGoogleSheetsSync() {
-  const savedSheet = localStorage.getItem('max_joyeria_sheet_id');
+  const savedSheet = getGoogleSheetId();
   if (savedSheet) {
     syncGoogleSheetPrices(false);
   }
@@ -1746,7 +1751,7 @@ function parseCSV(text) {
 window.openGoogleSheetsModal = function() {
   const modal = document.getElementById('googleSheetsModal');
   const input = document.getElementById('googleSheetUrlInput');
-  const saved = localStorage.getItem('max_joyeria_sheet_id') || '';
+  const saved = getGoogleSheetId();
   if (input) input.value = saved;
   updateGoogleSheetStatusUI();
   if (modal) modal.classList.add('active');
@@ -1760,7 +1765,7 @@ window.closeGoogleSheetsModal = function() {
 function updateGoogleSheetStatusUI() {
   const bannerDot = document.getElementById('sheetStatusDot');
   const bannerText = document.getElementById('sheetStatusText');
-  const saved = localStorage.getItem('max_joyeria_sheet_id');
+  const saved = getGoogleSheetId();
 
   if (saved && bannerDot && bannerText) {
     bannerDot.style.background = '#10b981';
@@ -1772,7 +1777,7 @@ function updateGoogleSheetStatusUI() {
 }
 
 window.openGoogleSheetInNewTab = function() {
-  const saved = localStorage.getItem('max_joyeria_sheet_id') || (document.getElementById('googleSheetUrlInput')?.value);
+  const saved = getGoogleSheetId() || (document.getElementById('googleSheetUrlInput')?.value);
   if (!saved) {
     alert('Primero ingresa y guarda el enlace de tu Google Sheet.');
     return;
@@ -1802,7 +1807,7 @@ window.saveGoogleSheetConfig = async function(event) {
 };
 
 window.syncGoogleSheetPrices = async function(isManual = false) {
-  const sheetId = localStorage.getItem('max_joyeria_sheet_id');
+  const sheetId = getGoogleSheetId();
   if (!sheetId) {
     if (isManual) alert('Por favor ingresa primero el enlace o ID de tu Google Sheet.');
     return;
@@ -1812,10 +1817,10 @@ window.syncGoogleSheetPrices = async function(isManual = false) {
   const match = sheetId.match(/\/d\/([a-zA-Z0-9-_]+)/);
   if (match) cleanId = match[1];
 
-  const url = `https://docs.google.com/spreadsheets/d/${cleanId}/gviz/tq?tqx=out:csv`;
+  const url = `https://docs.google.com/spreadsheets/d/${cleanId}/gviz/tq?tqx=out:csv&t=${Date.now()}`;
 
   try {
-    const res = await fetch(url);
+    const res = await fetch(url, { cache: 'no-store' });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const csvText = await res.text();
     const rows = parseCSV(csvText);
