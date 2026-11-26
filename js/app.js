@@ -1728,7 +1728,7 @@ function initBackToTop() {
 
 let activeSheetOverrides = {};
 let latestScrapedSupplierData = null;
-const DEFAULT_GOOGLE_SHEET_ID = '1tmM2R5nQKL2R2QYlMaY-ZkeGt3hliVUt';
+const DEFAULT_GOOGLE_SHEET_ID = '18kTnZk90M1vKSx7JoCe5m8OPzlhjl__5zTz22Ktp40U';
 
 function getGoogleSheetId() {
   return (localStorage.getItem('max_joyeria_sheet_id') || DEFAULT_GOOGLE_SHEET_ID || '').trim();
@@ -2420,6 +2420,127 @@ window.downloadAlertsCsv = function() {
   a.click();
   document.body.removeChild(a);
   URL.revokeObjectURL(url);
+};
+
+window.sendScrapedDataToGoogleSheetWebhook = async function() {
+  if (!latestScrapedSupplierData) {
+    alert('Primero ejecuta el escaneo del proveedor con el botón superior.');
+    return;
+  }
+
+  let webhookUrl = localStorage.getItem('max_joyeria_webhook_url');
+  if (!webhookUrl) {
+    const inputUrl = prompt('Ingresa el enlace Webhook de tu Google Apps Script (ej. https://script.google.com/macros/s/.../exec):');
+    if (!inputUrl || !inputUrl.startsWith('http')) return;
+    webhookUrl = inputUrl.trim();
+    localStorage.setItem('max_joyeria_webhook_url', webhookUrl);
+  }
+
+  const btn = document.getElementById('btnWebhookSync');
+  const originalText = btn ? btn.innerHTML : '';
+  if (btn) {
+    btn.disabled = true;
+    btn.innerHTML = '<span>⏳ Enviando datos a Google Sheets...</span>';
+  }
+
+  try {
+    const today = new Date().toLocaleDateString('es-CO');
+
+    // 1. Prepare alerts
+    const alerts = [];
+    (latestScrapedSupplierData.newItems || []).forEach(item => {
+      alerts.push([
+        today,
+        item.sku || 'S/R',
+        (item.title || '').replace(/\t|\n/g, ' '),
+        '🟢 NUEVO PRODUCTO',
+        `Costo: ${formatCOP(item.p_buy || 0)} (Sugerido: ${formatCOP(item.p_sell || 0)})`,
+        'Pendiente',
+        'Crear en catálogo y fijar precio de venta'
+      ]);
+    });
+
+    (latestScrapedSupplierData.priceChanges || []).forEach(item => {
+      const diffText = item.diff > 0 ? `Subió +${formatCOP(item.diff)}` : `Bajó ${formatCOP(item.diff)}`;
+      alerts.push([
+        today,
+        item.sku || 'S/R',
+        (item.title || '').replace(/\t|\n/g, ' '),
+        '🟡 CAMBIO DE PRECIO',
+        `Proveedor cambió a ${formatCOP(item.remotePrice)} (${diffText})`,
+        'Revisar',
+        'Ajustar PRECIO_VENTA para mantener margen'
+      ]);
+    });
+
+    (latestScrapedSupplierData.missingItems || []).forEach(item => {
+      alerts.push([
+        today,
+        item.sku || 'S/R',
+        (item.title || '').replace(/\t|\n/g, ' '),
+        '🔴 NO EXISTE EN PROVEEDOR',
+        'Referencia ya no aparece en catálogo oficial',
+        'Por Validar',
+        'Cambiar DISPONIBILIDAD a Agotado o poner VISIBLE en NO'
+      ]);
+    });
+
+    // 2. Prepare new products
+    const newProducts = (latestScrapedSupplierData.newItems || []).map(item => {
+      const pBuy = item.p_buy || 0;
+      const pSell = item.p_sell || Math.round(pBuy * 1.35);
+      return {
+        sku: item.sku || 'S/R',
+        title: (item.title || '').replace(/\t|\n/g, ' ').trim(),
+        category: inferCategoryFromTitle(item.title),
+        cost: pBuy,
+        price: pSell,
+        costFormatted: `$ ${pBuy.toLocaleString('es-CO')}`,
+        priceFormatted: `$ ${pSell.toLocaleString('es-CO')}`,
+        marginFormatted: `$ ${(pSell - pBuy).toLocaleString('es-CO')}`
+      };
+    });
+
+    const payload = {
+      alerts: alerts,
+      newProducts: newProducts
+    };
+
+    await fetch(webhookUrl, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(payload)
+    });
+
+    showAdminToast(`✓ ¡Sincronizado! Se enviaron ${alerts.length} alertas y ${newProducts.length} productos a Google Sheets.`);
+    alert(`✓ ¡SINCRONIZACIÓN EXITOSA!\n\nSe enviaron a tu Google Sheet:\n• ${alerts.length} Alertas actualizadas en la pestaña 'ALERTAS'\n• ${newProducts.length} Joyas nuevas añadidas a 'Precios Max Joyería'\n\nPuedes abrir tu Google Sheet para ver los datos en vivo.`);
+
+  } catch (err) {
+    console.error('Error enviando a Webhook:', err);
+    alert('Ocurrió un error al enviar a Google Sheets. Verifica el enlace de tu Webhook o usa los botones de copiar.');
+  } finally {
+    if (btn) {
+      btn.disabled = false;
+      btn.innerHTML = originalText;
+    }
+  }
+};
+
+window.configureGoogleSheetWebhookUrl = function() {
+  const current = localStorage.getItem('max_joyeria_webhook_url') || '';
+  const newUrl = prompt('Configurar enlace Webhook de Google Apps Script (deja en blanco para borrar):', current);
+  if (newUrl !== null) {
+    if (newUrl.trim()) {
+      localStorage.setItem('max_joyeria_webhook_url', newUrl.trim());
+      showAdminToast('✓ Enlace Webhook guardado.');
+    } else {
+      localStorage.removeItem('max_joyeria_webhook_url');
+      showAdminToast('Enlace Webhook eliminado.');
+    }
+  }
 };
 
 window.integrateScrapedItemsToWeb = function() {
