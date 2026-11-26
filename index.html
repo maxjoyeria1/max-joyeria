@@ -696,17 +696,25 @@
 
         <!-- Download & Commit Options -->
         <div style="display: flex; flex-direction: column; gap: 8px;">
-          <button type="button" onclick="copyAlertsForGoogleSheet()" class="btn-luxury-primary" style="justify-content: center; padding: 12px; background: linear-gradient(135deg, #d97706 0%, #b45309 100%);">
-            <span>📋 1. Copiar Alertas (para pestaña 'ALERTAS')</span>
+          <!-- 1-Click Webhook Automation -->
+          <button type="button" id="btnWebhookSync" onclick="sendScrapedDataToGoogleSheetWebhook()" class="btn-luxury-primary" style="justify-content: center; padding: 13px; background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); font-weight: 700; box-shadow: 0 4px 12px rgba(37,99,235,0.25);">
+            <span>⚡ Sincronizar Automático con Google Sheet (1 Clic)</span>
           </button>
-          <button type="button" onclick="copyNewItemsForPreciosSheet()" class="btn-luxury-primary" style="justify-content: center; padding: 12px; background: linear-gradient(135deg, #059669 0%, #047857 100%);">
-            <span id="btnCopyNewItemsText">➕ 2. Copiar Nuevas Joyas para 'Precios Max Joyería'</span>
-          </button>
+
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
-            <button type="button" onclick="integrateScrapedItemsToWeb()" class="btn-admin-action" style="padding: 10px; justify-content: center; background: rgba(16, 185, 129, 0.15); border: 1px solid #10b981; color: #10b981;">
-              📥 Integrar al Catálogo Web
+            <button type="button" onclick="copyAlertsForGoogleSheet()" class="btn-admin-action" style="padding: 10px; justify-content: center; background: rgba(245, 158, 11, 0.15); border: 1px solid #f59e0b; color: #fbbf24;">
+              📋 Copiar Alertas (Manual)
             </button>
-            <button type="button" onclick="downloadAlertsCsv()" class="btn-admin-action" style="padding: 10px; justify-content: center; background: rgba(59, 130, 246, 0.15); border: 1px solid #3b82f6; color: #60a5fa;">
+            <button type="button" onclick="copyNewItemsForPreciosSheet()" class="btn-admin-action" style="padding: 10px; justify-content: center; background: rgba(16, 185, 129, 0.15); border: 1px solid #10b981; color: #10b981;">
+              <span id="btnCopyNewItemsText">➕ Copiar Nuevas</span>
+            </button>
+          </div>
+
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 4px; padding: 0 4px;">
+            <button type="button" onclick="configureGoogleSheetWebhookUrl()" style="background: none; border: none; font-size: 0.72rem; color: var(--text-muted); cursor: pointer; text-decoration: underline;">
+              ⚙️ Configurar Webhook URL
+            </button>
+            <button type="button" onclick="downloadAlertsCsv()" style="background: none; border: none; font-size: 0.72rem; color: var(--gold-primary); cursor: pointer; text-decoration: underline;">
               📊 Descargar Alertas (.csv)
             </button>
           </div>
