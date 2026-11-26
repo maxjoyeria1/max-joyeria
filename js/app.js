@@ -992,6 +992,27 @@ function initCatalogFilters() {
   renderSubcategoryPills();
 }
 
+const CANONICAL_COLLECTIONS = {
+  'Aretes': 'aretes-oro-l',
+  'Cadenas Mujer': 'cadenas-mujer-oro-l',
+  'Cadenas Hombre': 'cadenas-hombre-oro-l',
+  'Dijes': 'dijes-oro-laminado',
+  'Pulseras': 'pulseras-oro-laminado',
+  'Brazaletes': 'brazalete-oro-l',
+  'Anillos': 'anillos-oro-laminado',
+  'Sets': 'sets',
+  'Aros': 'aros',
+  'Tobilleras': 'tobilleras-oro-laminado',
+  'Balinería e Insumos': 'balineria',
+  'Empaques': 'empaques-insumos'
+};
+
+function getCanonicalCollection(p) {
+  if (!p) return '';
+  const name = (p.collectionName || '').trim();
+  return CANONICAL_COLLECTIONS[name] || p.collection || '';
+}
+
 function renderSubcategoryPills() {
   const pillsContainer = document.getElementById('subcatPillsContainer');
   if (!pillsContainer || typeof PRODUCTS_DATA === 'undefined') return;
@@ -1004,7 +1025,7 @@ function renderSubcategoryPills() {
 
   const subcatCounts = {};
   relevantProducts.forEach(p => {
-    const colKey = p.collection;
+    const colKey = getCanonicalCollection(p);
     if (!subcatCounts[colKey]) {
       subcatCounts[colKey] = {
         name: p.collectionName,
@@ -1102,7 +1123,7 @@ function getFilteredProducts() {
     if (isAdminMode && adminVisibilityFilter === 'hidden' && !item.hidden) return false;
 
     if (currentMetal !== 'all' && item.metal !== currentMetal) return false;
-    if (currentSubcategory !== 'all' && item.collection !== currentSubcategory) return false;
+    if (currentSubcategory !== 'all' && getCanonicalCollection(item) !== currentSubcategory) return false;
     if (currentSearch) {
       const q = currentSearch;
       const matchTitle = item.title.toLowerCase().includes(q);
