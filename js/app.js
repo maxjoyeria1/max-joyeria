@@ -2358,13 +2358,14 @@ window.copyNewItemsForPreciosSheet = function() {
     const pMargin = pSell - pBuy;
 
     // 8 columns matching 'Precios Max Joyería':
+    // Output pure integer numbers so Google Sheets formats them in currency without decimal errors
     rows.push([
       sku,
       title,
       cat,
-      `$ ${pBuy.toLocaleString('es-CO')}`,
-      `$ ${pSell.toLocaleString('es-CO')}`,
-      `$ ${pMargin.toLocaleString('es-CO')}`,
+      Math.round(pBuy),
+      Math.round(pSell),
+      Math.round(pMargin),
       'Disponible',
       'SI'
     ].join('\t'));
@@ -2495,9 +2496,9 @@ window.sendScrapedDataToGoogleSheetWebhook = async function() {
         category: inferCategoryFromTitle(item.title),
         cost: pBuy,
         price: pSell,
-        costFormatted: `$ ${pBuy.toLocaleString('es-CO')}`,
-        priceFormatted: `$ ${pSell.toLocaleString('es-CO')}`,
-        marginFormatted: `$ ${(pSell - pBuy).toLocaleString('es-CO')}`
+        costFormatted: Math.round(pBuy),
+        priceFormatted: Math.round(pSell),
+        marginFormatted: Math.round(pSell - pBuy)
       };
     });
 
