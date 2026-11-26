@@ -1728,7 +1728,7 @@ function initBackToTop() {
 
 let activeSheetOverrides = {};
 let latestScrapedSupplierData = null;
-const DEFAULT_GOOGLE_SHEET_ID = '18kTnZk90M1vKSx7JoCe5m8OPzlhjl__5zTz22Ktp40U';
+const DEFAULT_GOOGLE_SHEET_ID = '1cs3c2l2Dhem3hhYZC_qzsPu3ZXY9Fcru_DWXMTHy70Q';
 
 function getGoogleSheetId() {
   return (localStorage.getItem('max_joyeria_sheet_id') || DEFAULT_GOOGLE_SHEET_ID || '').trim();
