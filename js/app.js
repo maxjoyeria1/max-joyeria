@@ -2129,10 +2129,25 @@ window.runSupplierLiveScraping = async function() {
       }
     });
 
+    // Detect items in catalog that no longer exist in supplier
+    const supplierSkuSet = new Set();
+    shopifyProducts.forEach(sp => {
+      (sp.variants || []).forEach(v => {
+        if (v.sku) supplierSkuSet.add(v.sku.trim().toLowerCase());
+      });
+    });
+
+    const missingSupplierItems = PRODUCTS_DATA.filter(p => {
+      const s = (p.sku || '').trim().toLowerCase();
+      if (!s || s.includes('+') || s === 's/r') return false;
+      return !supplierSkuSet.has(s);
+    });
+
     latestScrapedSupplierData = {
       total: shopifyProducts.length,
       newItems: newFound,
-      priceChanges: priceDiffs
+      priceChanges: priceDiffs,
+      missingItems: missingSupplierItems
     };
 
     renderScrapeResultsUI(latestScrapedSupplierData);
@@ -2150,43 +2165,175 @@ function renderScrapeResultsUI(data) {
   const totalCountEl = document.getElementById('scrapeTotalCount');
   const newCountEl = document.getElementById('scrapeNewCount');
   const diffCountEl = document.getElementById('scrapePriceDiffCount');
+  const missingCountEl = document.getElementById('scrapeMissingCount');
   const listEl = document.getElementById('scrapeNewItemsList');
 
   if (totalCountEl) totalCountEl.textContent = data.total || 448;
   if (newCountEl) newCountEl.textContent = data.newItems ? data.newItems.length : 0;
   if (diffCountEl) diffCountEl.textContent = data.priceChanges ? data.priceChanges.length : 0;
+  if (missingCountEl) missingCountEl.textContent = data.missingItems ? data.missingItems.length : 0;
 
   if (listEl) {
-    if (!data.newItems || data.newItems.length === 0) {
-      listEl.innerHTML = '<div style="padding: 16px; text-align: center; color: var(--text-muted); font-size: 0.82rem;">Tu catálogo web está 100% al día con el proveedor. No hay productos nuevos pendientes.</div>';
-    } else {
-      listEl.innerHTML = data.newItems.map((item, idx) => {
-        const img = item.image || (item.images && item.images[0]) || '';
-        const pBuy = item.p_buy || (item.variants && item.variants[0] ? parseFloat(item.variants[0].price) : 0);
-        const pSell = item.p_sell || (item.variants && item.variants[0] ? parseFloat(item.variants[0].compare_at_price) : 0);
-        const sku = item.sku || (item.variants && item.variants[0] ? item.variants[0].sku : 'S/R');
+    const hasNew = data.newItems && data.newItems.length > 0;
+    const hasDiff = data.priceChanges && data.priceChanges.length > 0;
+    const hasMiss = data.missingItems && data.missingItems.length > 0;
 
-        return `
-          <div style="display: flex; align-items: center; justify-content: space-between; padding: 8px 10px; border-bottom: 1px solid var(--border-subtle); gap: 10px;">
-            <div style="display: flex; align-items: center; gap: 10px; min-width: 0;">
-              ${img ? `<img src="${img}" style="width: 38px; height: 38px; border-radius: 4px; object-fit: cover;" alt="${item.title}" />` : ''}
-              <div style="min-width: 0;">
-                <div style="font-weight: 700; font-size: 0.8rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text-primary);">${item.title}</div>
-                <div style="font-size: 0.72rem; color: var(--text-muted);">Ref: <strong style="color: var(--gold-primary);">${sku}</strong></div>
+    if (!hasNew && !hasDiff && !hasMiss) {
+      listEl.innerHTML = '<div style="padding: 16px; text-align: center; color: var(--text-muted); font-size: 0.82rem;">Tu catálogo web está 100% al día con el proveedor. No se detectaron discrepancias.</div>';
+    } else {
+      let html = '';
+
+      // Render new items
+      if (hasNew) {
+        html += `<div style="font-weight: 700; font-size: 0.75rem; color: #10b981; padding: 6px 10px; background: rgba(16,185,129,0.08); border-radius: 4px; margin-bottom: 6px;">🟢 PRODUCTOS NUEVOS (${data.newItems.length}):</div>`;
+        html += data.newItems.map(item => {
+          const img = item.image || (item.images && item.images[0]) || '';
+          const pBuy = item.p_buy || 0;
+          const pSell = item.p_sell || Math.round(pBuy * 1.35);
+          const sku = item.sku || 'S/R';
+          return `
+            <div style="display: flex; align-items: center; justify-content: space-between; padding: 8px 10px; border-bottom: 1px solid var(--border-subtle); gap: 10px;">
+              <div style="display: flex; align-items: center; gap: 10px; min-width: 0;">
+                ${img ? `<img src="${img}" style="width: 36px; height: 36px; border-radius: 4px; object-fit: cover;" alt="${item.title}" />` : ''}
+                <div style="min-width: 0;">
+                  <div style="font-weight: 700; font-size: 0.8rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text-primary);">${item.title}</div>
+                  <div style="font-size: 0.72rem; color: var(--text-muted);">Ref: <strong style="color: var(--gold-primary);">${sku}</strong></div>
+                </div>
+              </div>
+              <div style="text-align: right; white-space: nowrap;">
+                <div style="font-weight: 700; font-size: 0.82rem; color: #10b981;">Sugerido: ${formatCOP(pSell)}</div>
+                <div style="font-size: 0.70rem; color: var(--text-muted);">Costo: ${formatCOP(pBuy)}</div>
               </div>
             </div>
-            <div style="text-align: right; white-space: nowrap;">
-              <div style="font-weight: 700; font-size: 0.85rem; color: #10b981;">Venta: ${formatCOP(pSell || pBuy * 1.35)}</div>
-              <div style="font-size: 0.70rem; color: var(--text-muted);">Costo: ${formatCOP(pBuy)}</div>
+          `;
+        }).join('');
+      }
+
+      // Render price changes
+      if (hasDiff) {
+        html += `<div style="font-weight: 700; font-size: 0.75rem; color: #f59e0b; padding: 6px 10px; background: rgba(245,158,11,0.08); border-radius: 4px; margin: 10px 0 6px;">🟡 CAMBIOS DE PRECIO (${data.priceChanges.length}):</div>`;
+        html += data.priceChanges.map(item => {
+          const diffText = item.diff > 0 ? `+${formatCOP(item.diff)}` : formatCOP(item.diff);
+          return `
+            <div style="display: flex; align-items: center; justify-content: space-between; padding: 6px 10px; border-bottom: 1px solid var(--border-subtle); font-size: 0.78rem;">
+              <div>
+                <strong style="color: var(--text-primary);">${item.title}</strong> (Ref: ${item.sku})
+              </div>
+              <div style="text-align: right; white-space: nowrap;">
+                <span style="color: var(--text-muted); text-decoration: line-through;">${formatCOP(item.localPrice)}</span> -> 
+                <strong style="color: #f59e0b;">${formatCOP(item.remotePrice)}</strong> 
+                <span style="font-size: 0.7rem; color: ${item.diff > 0 ? '#ef4444' : '#10b981'};">(${diffText})</span>
+              </div>
             </div>
+          `;
+        }).join('');
+      }
+
+      // Render missing items
+      if (hasMiss) {
+        html += `<div style="font-weight: 700; font-size: 0.75rem; color: #ef4444; padding: 6px 10px; background: rgba(239,68,68,0.08); border-radius: 4px; margin: 10px 0 6px;">🔴 DESCONTINUADOS / NO EN PROVEEDOR (${data.missingItems.length}):</div>`;
+        html += data.missingItems.slice(0, 15).map(item => `
+          <div style="display: flex; align-items: center; justify-content: space-between; padding: 6px 10px; border-bottom: 1px solid var(--border-subtle); font-size: 0.78rem;">
+            <div>
+              <span style="color: var(--text-primary);">${item.title}</span> (Ref: ${item.sku})
+            </div>
+            <div style="color: #ef4444; font-size: 0.72rem; font-weight: 700;">No encontrado</div>
           </div>
-        `;
-      }).join('');
+        `).join('');
+        if (data.missingItems.length > 15) {
+          html += `<div style="padding: 6px 10px; font-size: 0.72rem; color: var(--text-muted); text-align: center;">... y ${data.missingItems.length - 15} referencias más (copia a Google Sheets para verlas todas).</div>`;
+        }
+      }
+
+      listEl.innerHTML = html;
     }
   }
 
   if (resultsBox) resultsBox.style.display = 'block';
 }
+
+window.copyAlertsForGoogleSheet = function() {
+  if (!latestScrapedSupplierData) {
+    alert('Primero ejecuta el escaneo del proveedor con el botón superior.');
+    return;
+  }
+
+  const today = new Date().toLocaleDateString('es-CO');
+  const rows = [];
+
+  (latestScrapedSupplierData.newItems || []).forEach(item => {
+    const sku = item.sku || 'S/R';
+    const title = (item.title || '').replace(/\t|\n/g, ' ');
+    const detail = `Costo proveedor: ${formatCOP(item.p_buy || 0)} (Sugerido: ${formatCOP(item.p_sell || 0)})`;
+    rows.push([today, sku, title, '🟢 NUEVO PRODUCTO', detail, 'Pendiente', 'Crear en catálogo y fijar precio de venta'].join('\t'));
+  });
+
+  (latestScrapedSupplierData.priceChanges || []).forEach(item => {
+    const sku = item.sku || 'S/R';
+    const title = (item.title || '').replace(/\t|\n/g, ' ');
+    const diffText = item.diff > 0 ? `Subió +${formatCOP(item.diff)}` : `Bajó ${formatCOP(item.diff)}`;
+    const detail = `Proveedor cambió de ${formatCOP(item.localPrice)} a ${formatCOP(item.remotePrice)} (${diffText})`;
+    rows.push([today, sku, title, '🟡 CAMBIO DE PRECIO', detail, 'Revisar', 'Ajustar PRECIO_VENTA para mantener margen'].join('\t'));
+  });
+
+  (latestScrapedSupplierData.missingItems || []).forEach(item => {
+    const sku = item.sku || 'S/R';
+    const title = (item.title || '').replace(/\t|\n/g, ' ');
+    const detail = 'Referencia ya no aparece en catálogo oficial del proveedor';
+    rows.push([today, sku, title, '🔴 NO EXISTE EN PROVEEDOR', detail, 'Por Validar', 'Cambiar DISPONIBILIDAD a Agotado o poner VISIBLE en NO'].join('\t'));
+  });
+
+  if (rows.length === 0) {
+    alert('No se detectaron alertas nuevas (tu catálogo está 100% idéntico al proveedor).');
+    return;
+  }
+
+  const tsvText = rows.join('\n');
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(tsvText).then(() => {
+      showAdminToast(`✓ ¡${rows.length} alertas copiadas! Ve a tu Google Sheet (pestaña ALERTAS) y presiona Ctrl+V.`);
+    }).catch(() => {
+      prompt('Copia manualmente las alertas seleccionando el texto abajo:', tsvText);
+    });
+  } else {
+    prompt('Copia manualmente las alertas seleccionando el texto abajo:', tsvText);
+  }
+};
+
+window.downloadAlertsCsv = function() {
+  if (!latestScrapedSupplierData) {
+    alert('Primero ejecuta el escaneo del proveedor con el botón superior.');
+    return;
+  }
+
+  const today = new Date().toLocaleDateString('es-CO');
+  const rows = [
+    ['FECHA', 'REFERENCIA', 'NOMBRE_PRODUCTO', 'TIPO_ALERTA', 'DETALLE_PRECIO_O_ESTADO', 'ESTADO_GESTION', 'ACCION_RECOMENDADA']
+  ];
+
+  (latestScrapedSupplierData.newItems || []).forEach(item => {
+    rows.push([today, item.sku || 'S/R', item.title, 'NUEVO PRODUCTO', `Costo: ${item.p_buy || 0} / Sugerido: ${item.p_sell || 0}`, 'Pendiente', 'Crear en catálogo y fijar precio']);
+  });
+
+  (latestScrapedSupplierData.priceChanges || []).forEach(item => {
+    rows.push([today, item.sku || 'S/R', item.title, 'CAMBIO DE PRECIO', `De ${item.localPrice} a ${item.remotePrice}`, 'Revisar', 'Ajustar precio de venta']);
+  });
+
+  (latestScrapedSupplierData.missingItems || []).forEach(item => {
+    rows.push([today, item.sku || 'S/R', item.title, 'NO EXISTE EN PROVEEDOR', 'Descontinuado por proveedor', 'Por Validar', 'Marcar agotado u ocultar']);
+  });
+
+  const csvContent = '\uFEFF' + rows.map(r => r.map(c => `"${(c || '').toString().replace(/"/g, '""')}"`).join(',')).join('\n');
+  const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `Max_Joyeria_Alertas_Proveedor_${Date.now()}.csv`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+};
 
 window.integrateScrapedItemsToWeb = function() {
   if (!latestScrapedSupplierData || !latestScrapedSupplierData.newItems || latestScrapedSupplierData.newItems.length === 0) {
