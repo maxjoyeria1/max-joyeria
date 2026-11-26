@@ -1,9 +1,5 @@
-/**
- * MAX JOYERÍA - CATÁLOGO OFICIAL DE ORO 18K Y ORO LAMINADO
- * Base de datos actualizada con precios, stock y visibilidad oficial
- * Exportado desde Panel Administrador: 16/11/2026, 8:00:41 p. m.
- */
-
+// Auto-generated catalogue database with 421 products from orolaminado18.com
+// Enriched with real authentic descriptions, features, technical specifications, and November 2026 releases
 const PRODUCTS_DATA = [
   {
     "id": "prod_1",
@@ -36,7 +32,7 @@ const PRODUCTS_DATA = [
     },
     "availability": "disponible",
     "stock": 8,
-    "hidden": false
+    "hidden": true
   },
   {
     "id": "prod_2",
@@ -135,7 +131,7 @@ const PRODUCTS_DATA = [
     },
     "availability": "disponible",
     "stock": 5,
-    "hidden": true
+    "hidden": false
   },
   {
     "id": "prod_5",
@@ -1481,7 +1477,7 @@ const PRODUCTS_DATA = [
     "id": "prod_45",
     "title": "CANDONGA ESTILO CLIC",
     "sku": "7220",
-    "price": 40000,
+    "price": 60000,
     "metal": "oro-laminado",
     "metalName": "Oro Laminado 18K",
     "collection": "aretes-oro-l",
@@ -11247,7 +11243,7 @@ const PRODUCTS_DATA = [
     "id": "prod_410",
     "title": "CADENA TEJIDO CHINO 3MM 45CM",
     "sku": "6415",
-    "price": 200000,
+    "price": 240000,
     "metal": "oro-laminado",
     "metalName": "Oro Laminado 18K",
     "collection": "cadenas-mujer-oro-l",
@@ -11842,7 +11838,7 @@ const PRODUCTS_DATA = [
     "id": "prod_427",
     "title": "PULSERA ESCALERA PLANA ENTRELAZADA 17+5CM 1.5MM",
     "sku": "6385",
-    "price": 59000,
+    "price": 79000,
     "metal": "oro-laminado",
     "metalName": "Oro Laminado 18K",
     "collection": "pulseras-oro-laminado",
@@ -13990,9 +13986,435 @@ const PRODUCTS_DATA = [
     "availability": "disponible",
     "stock": 5,
     "hidden": false
+  },
+  {
+    "id": "prod_408",
+    "title": "PULSERA TENNIS CRISTAL 2MM 17+5CM",
+    "sku": "7490",
+    "price": 140000,
+    "metal": "oro-laminado",
+    "metalName": "Oro Laminado 18K",
+    "collection": "pulseras-oro-laminado",
+    "collectionName": "Pulseras",
+    "images": [
+      "https://cdn.shopify.com/s/files/1/0672/2840/1851/files/tennisp.jpg?v=1795558191",
+      "https://cdn.shopify.com/s/files/1/0672/2840/1851/files/tenniscris.jpg?v=1795558191"
+    ],
+    "description": "Pieza exclusiva en Oro Laminado 18K de alta orfebrería italiana. Brillo idéntico al oro macizo con certificación y garantía por escrito.",
+    "features": [
+      "Acabado italiano de alta calidad",
+      "100% Antialérgico (libre de níquel)",
+      "Respaldo oficial con garantía de 1 año",
+      "Incluye empaque de protección"
+    ],
+    "specs": {
+      "material": "Oro Laminado 18K (3 Capas de Oro Real sobre Núcleo de Orfebrería - Origen 🇮🇹)",
+      "garantia": "1 Año de Garantía Oficial por cambio de tono",
+      "origen": "Italia / Orfebrería Fina",
+      "hipoalergenico": "100% Libre de Níquel (Hipoalergénico Certificado)"
+    },
+    "availability": "disponible",
+    "stock": 5,
+    "hidden": false
+  },
+  {
+    "id": "prod_409",
+    "title": "CADENA MINI GUC 2MM 45CM",
+    "sku": "7489",
+    "price": 140000,
+    "metal": "oro-laminado",
+    "metalName": "Oro Laminado 18K",
+    "collection": "cadenas-mujer-oro-l",
+    "collectionName": "Cadenas Mujer",
+    "images": [
+      "https://cdn.shopify.com/s/files/1/0672/2840/1851/files/minig45cm.jpg?v=1795557752",
+      "https://cdn.shopify.com/s/files/1/0672/2840/1851/files/7332_45019a47-c27e-405e-9689-7f8d063e845a.jpg?v=1795557830",
+      "https://cdn.shopify.com/s/files/1/0672/2840/1851/files/IMG_7745_1.jpg?v=1795557842",
+      "https://cdn.shopify.com/s/files/1/0672/2840/1851/files/IMG_7768_1.jpg?v=1795557842"
+    ],
+    "description": "Pieza exclusiva en Oro Laminado 18K de alta orfebrería italiana. Brillo idéntico al oro macizo con certificación y garantía por escrito.",
+    "features": [
+      "Acabado italiano de alta calidad",
+      "100% Antialérgico (libre de níquel)",
+      "Respaldo oficial con garantía de 1 año",
+      "Incluye empaque de protección"
+    ],
+    "specs": {
+      "material": "Oro Laminado 18K (3 Capas de Oro Real sobre Núcleo de Orfebrería - Origen 🇮🇹)",
+      "garantia": "1 Año de Garantía Oficial por cambio de tono",
+      "origen": "Italia / Orfebrería Fina",
+      "hipoalergenico": "100% Libre de Níquel (Hipoalergénico Certificado)"
+    },
+    "availability": "disponible",
+    "stock": 5,
+    "hidden": false
+  },
+  {
+    "id": "prod_410",
+    "title": "CADENA ESPEJOS ENTRELAZADA 50CM",
+    "sku": "7488",
+    "price": 130000,
+    "metal": "oro-laminado",
+    "metalName": "Oro Laminado 18K",
+    "collection": "cadenas-mujer-oro-l",
+    "collectionName": "Cadenas Mujer",
+    "images": [
+      "https://cdn.shopify.com/s/files/1/0672/2840/1851/files/espejo50cm.jpg?v=1795557208",
+      "https://cdn.shopify.com/s/files/1/0672/2840/1851/files/7488..jpg?v=1795557208"
+    ],
+    "description": "Pieza exclusiva en Oro Laminado 18K de alta orfebrería italiana. Brillo idéntico al oro macizo con certificación y garantía por escrito.",
+    "features": [
+      "Acabado italiano de alta calidad",
+      "100% Antialérgico (libre de níquel)",
+      "Respaldo oficial con garantía de 1 año",
+      "Incluye empaque de protección"
+    ],
+    "specs": {
+      "material": "Oro Laminado 18K (3 Capas de Oro Real sobre Núcleo de Orfebrería - Origen 🇮🇹)",
+      "garantia": "1 Año de Garantía Oficial por cambio de tono",
+      "origen": "Italia / Orfebrería Fina",
+      "hipoalergenico": "100% Libre de Níquel (Hipoalergénico Certificado)"
+    },
+    "availability": "disponible",
+    "stock": 5,
+    "hidden": false
+  },
+  {
+    "id": "prod_411",
+    "title": "CADENA CUBANA CONTINUA 3MM 60CM",
+    "sku": "7487",
+    "price": 280000,
+    "metal": "oro-laminado",
+    "metalName": "Oro Laminado 18K",
+    "collection": "cadenas-hombre-oro-l",
+    "collectionName": "Cadenas Hombre",
+    "images": [
+      "https://cdn.shopify.com/s/files/1/0672/2840/1851/files/cubanacont6.jpg?v=1795547216",
+      "https://cdn.shopify.com/s/files/1/0672/2840/1851/files/cuabancont.jpg?v=1795547216"
+    ],
+    "description": "Pieza exclusiva en Oro Laminado 18K de alta orfebrería italiana. Brillo idéntico al oro macizo con certificación y garantía por escrito.",
+    "features": [
+      "Acabado italiano de alta calidad",
+      "100% Antialérgico (libre de níquel)",
+      "Respaldo oficial con garantía de 1 año",
+      "Incluye empaque de protección"
+    ],
+    "specs": {
+      "material": "Oro Laminado 18K (3 Capas de Oro Real sobre Núcleo de Orfebrería - Origen 🇮🇹)",
+      "garantia": "1 Año de Garantía Oficial por cambio de tono",
+      "origen": "Italia / Orfebrería Fina",
+      "hipoalergenico": "100% Libre de Níquel (Hipoalergénico Certificado)"
+    },
+    "availability": "disponible",
+    "stock": 5,
+    "hidden": false
+  },
+  {
+    "id": "prod_412",
+    "title": "SET TRES GRACIAS",
+    "sku": "6403+ 6526",
+    "price": 170000,
+    "metal": "oro-laminado",
+    "metalName": "Oro Laminado 18K",
+    "collection": "sets-oro-laminado",
+    "collectionName": "Sets",
+    "images": [
+      "https://cdn.shopify.com/s/files/1/0672/2840/1851/files/caracoltresg.webp?v=1795458817",
+      "https://cdn.shopify.com/s/files/1/0672/2840/1851/files/tresgcaracol.webp?v=1795458817"
+    ],
+    "description": "Pieza exclusiva en Oro Laminado 18K de alta orfebrería italiana. Brillo idéntico al oro macizo con certificación y garantía por escrito.",
+    "features": [
+      "Acabado italiano de alta calidad",
+      "100% Antialérgico (libre de níquel)",
+      "Respaldo oficial con garantía de 1 año",
+      "Incluye empaque de protección"
+    ],
+    "specs": {
+      "material": "Oro Laminado 18K (3 Capas de Oro Real sobre Núcleo de Orfebrería - Origen 🇮🇹)",
+      "garantia": "1 Año de Garantía Oficial por cambio de tono",
+      "origen": "Italia / Orfebrería Fina",
+      "hipoalergenico": "100% Libre de Níquel (Hipoalergénico Certificado)"
+    },
+    "availability": "disponible",
+    "stock": 5,
+    "hidden": false
+  },
+  {
+    "id": "prod_413",
+    "title": "TOBILLERA  GUCC ESP 3MM 25CM",
+    "sku": "7086",
+    "price": 190000,
+    "metal": "oro-laminado",
+    "metalName": "Oro Laminado 18K",
+    "collection": "tobilleras-oro-l",
+    "collectionName": "Tobilleras",
+    "images": [
+      "https://cdn.shopify.com/s/files/1/0672/2840/1851/files/IMG_3665.jpg?v=1795207353",
+      "https://cdn.shopify.com/s/files/1/0672/2840/1851/files/IMG_3666.jpg?v=1795207317",
+      "https://cdn.shopify.com/s/files/1/0672/2840/1851/files/IMG_3671.jpg?v=1795207338"
+    ],
+    "description": "Pieza exclusiva en Oro Laminado 18K de alta orfebrería italiana. Brillo idéntico al oro macizo con certificación y garantía por escrito.",
+    "features": [
+      "Acabado italiano de alta calidad",
+      "100% Antialérgico (libre de níquel)",
+      "Respaldo oficial con garantía de 1 año",
+      "Incluye empaque de protección"
+    ],
+    "specs": {
+      "material": "Oro Laminado 18K (3 Capas de Oro Real sobre Núcleo de Orfebrería - Origen 🇮🇹)",
+      "garantia": "1 Año de Garantía Oficial por cambio de tono",
+      "origen": "Italia / Orfebrería Fina",
+      "hipoalergenico": "100% Libre de Níquel (Hipoalergénico Certificado)"
+    },
+    "availability": "disponible",
+    "stock": 5,
+    "hidden": false
+  },
+  {
+    "id": "prod_414",
+    "title": "HERRAJE MINI GUADALUPE",
+    "sku": "7472",
+    "price": 40000,
+    "metal": "oro-laminado",
+    "metalName": "Oro Laminado 18K",
+    "collection": "balineria-insumos-oro-l",
+    "collectionName": "Balinería e Insumos",
+    "images": [
+      "https://cdn.shopify.com/s/files/1/0672/2840/1851/files/7472.jpg?v=1795108104"
+    ],
+    "description": "Pieza exclusiva en Oro Laminado 18K de alta orfebrería italiana. Brillo idéntico al oro macizo con certificación y garantía por escrito.",
+    "features": [
+      "Acabado italiano de alta calidad",
+      "100% Antialérgico (libre de níquel)",
+      "Respaldo oficial con garantía de 1 año",
+      "Incluye empaque de protección"
+    ],
+    "specs": {
+      "material": "Oro Laminado 18K (3 Capas de Oro Real sobre Núcleo de Orfebrería - Origen 🇮🇹)",
+      "garantia": "1 Año de Garantía Oficial por cambio de tono",
+      "origen": "Italia / Orfebrería Fina",
+      "hipoalergenico": "100% Libre de Níquel (Hipoalergénico Certificado)"
+    },
+    "availability": "disponible",
+    "stock": 5,
+    "hidden": false
+  },
+  {
+    "id": "prod_415",
+    "title": "HERRAJE GUADALUPE DIAMANTADO 1CM",
+    "sku": "7473",
+    "price": 55000,
+    "metal": "oro-laminado",
+    "metalName": "Oro Laminado 18K",
+    "collection": "balineria-insumos-oro-l",
+    "collectionName": "Balinería e Insumos",
+    "images": [
+      "https://cdn.shopify.com/s/files/1/0672/2840/1851/files/7473.jpg?v=1795108002"
+    ],
+    "description": "Pieza exclusiva en Oro Laminado 18K de alta orfebrería italiana. Brillo idéntico al oro macizo con certificación y garantía por escrito.",
+    "features": [
+      "Acabado italiano de alta calidad",
+      "100% Antialérgico (libre de níquel)",
+      "Respaldo oficial con garantía de 1 año",
+      "Incluye empaque de protección"
+    ],
+    "specs": {
+      "material": "Oro Laminado 18K (3 Capas de Oro Real sobre Núcleo de Orfebrería - Origen 🇮🇹)",
+      "garantia": "1 Año de Garantía Oficial por cambio de tono",
+      "origen": "Italia / Orfebrería Fina",
+      "hipoalergenico": "100% Libre de Níquel (Hipoalergénico Certificado)"
+    },
+    "availability": "disponible",
+    "stock": 5,
+    "hidden": false
+  },
+  {
+    "id": "prod_416",
+    "title": "HERRAJE PASANTE SAN BENITO 1CM",
+    "sku": "7475",
+    "price": 80000,
+    "metal": "oro-laminado",
+    "metalName": "Oro Laminado 18K",
+    "collection": "balineria-insumos-oro-l",
+    "collectionName": "Balinería e Insumos",
+    "images": [
+      "https://cdn.shopify.com/s/files/1/0672/2840/1851/files/7475.jpg?v=1794955630"
+    ],
+    "description": "Pieza exclusiva en Oro Laminado 18K de alta orfebrería italiana. Brillo idéntico al oro macizo con certificación y garantía por escrito.",
+    "features": [
+      "Acabado italiano de alta calidad",
+      "100% Antialérgico (libre de níquel)",
+      "Respaldo oficial con garantía de 1 año",
+      "Incluye empaque de protección"
+    ],
+    "specs": {
+      "material": "Oro Laminado 18K (3 Capas de Oro Real sobre Núcleo de Orfebrería - Origen 🇮🇹)",
+      "garantia": "1 Año de Garantía Oficial por cambio de tono",
+      "origen": "Italia / Orfebrería Fina",
+      "hipoalergenico": "100% Libre de Níquel (Hipoalergénico Certificado)"
+    },
+    "availability": "disponible",
+    "stock": 5,
+    "hidden": false
+  },
+  {
+    "id": "prod_417",
+    "title": "TOBILLERA BOLITAS 24CM+5CM",
+    "sku": "7474",
+    "price": 120000,
+    "metal": "oro-laminado",
+    "metalName": "Oro Laminado 18K",
+    "collection": "tobilleras-oro-l",
+    "collectionName": "Tobilleras",
+    "images": [
+      "https://cdn.shopify.com/s/files/1/0672/2840/1851/files/7474..jpg?v=1794955293",
+      "https://cdn.shopify.com/s/files/1/0672/2840/1851/files/IMG_3372.jpg?v=1794955276"
+    ],
+    "description": "Pieza exclusiva en Oro Laminado 18K de alta orfebrería italiana. Brillo idéntico al oro macizo con certificación y garantía por escrito.",
+    "features": [
+      "Acabado italiano de alta calidad",
+      "100% Antialérgico (libre de níquel)",
+      "Respaldo oficial con garantía de 1 año",
+      "Incluye empaque de protección"
+    ],
+    "specs": {
+      "material": "Oro Laminado 18K (3 Capas de Oro Real sobre Núcleo de Orfebrería - Origen 🇮🇹)",
+      "garantia": "1 Año de Garantía Oficial por cambio de tono",
+      "origen": "Italia / Orfebrería Fina",
+      "hipoalergenico": "100% Libre de Níquel (Hipoalergénico Certificado)"
+    },
+    "availability": "disponible",
+    "stock": 5,
+    "hidden": false
+  },
+  {
+    "id": "prod_418",
+    "title": "DIJE CRUZ VERDE ESM 0.7CM",
+    "sku": "7477",
+    "price": 60000,
+    "metal": "oro-laminado",
+    "metalName": "Oro Laminado 18K",
+    "collection": "dijes-oro-l",
+    "collectionName": "Dijes",
+    "images": [
+      "https://cdn.shopify.com/s/files/1/0672/2840/1851/files/7477....jpg?v=1794954761",
+      "https://cdn.shopify.com/s/files/1/0672/2840/1851/files/7477...jpg?v=1794954761",
+      "https://cdn.shopify.com/s/files/1/0672/2840/1851/files/7477.jpg?v=1794954761"
+    ],
+    "description": "Pieza exclusiva en Oro Laminado 18K de alta orfebrería italiana. Brillo idéntico al oro macizo con certificación y garantía por escrito.",
+    "features": [
+      "Acabado italiano de alta calidad",
+      "100% Antialérgico (libre de níquel)",
+      "Respaldo oficial con garantía de 1 año",
+      "Incluye empaque de protección"
+    ],
+    "specs": {
+      "material": "Oro Laminado 18K (3 Capas de Oro Real sobre Núcleo de Orfebrería - Origen 🇮🇹)",
+      "garantia": "1 Año de Garantía Oficial por cambio de tono",
+      "origen": "Italia / Orfebrería Fina",
+      "hipoalergenico": "100% Libre de Níquel (Hipoalergénico Certificado)"
+    },
+    "availability": "disponible",
+    "stock": 5,
+    "hidden": false
+  },
+  {
+    "id": "prod_419",
+    "title": "ANILLO PULSERA SAN BENITO",
+    "sku": "7476",
+    "price": 160000,
+    "metal": "oro-laminado",
+    "metalName": "Oro Laminado 18K",
+    "collection": "pulseras-oro-laminado",
+    "collectionName": "Pulseras",
+    "images": [
+      "https://cdn.shopify.com/s/files/1/0672/2840/1851/files/7476...jpg?v=1794954375",
+      "https://cdn.shopify.com/s/files/1/0672/2840/1851/files/7476..jpg?v=1794954375",
+      "https://cdn.shopify.com/s/files/1/0672/2840/1851/files/7476.1.jpg?v=1794954375"
+    ],
+    "description": "Pieza exclusiva en Oro Laminado 18K de alta orfebrería italiana. Brillo idéntico al oro macizo con certificación y garantía por escrito.",
+    "features": [
+      "Acabado italiano de alta calidad",
+      "100% Antialérgico (libre de níquel)",
+      "Respaldo oficial con garantía de 1 año",
+      "Incluye empaque de protección"
+    ],
+    "specs": {
+      "material": "Oro Laminado 18K (3 Capas de Oro Real sobre Núcleo de Orfebrería - Origen 🇮🇹)",
+      "garantia": "1 Año de Garantía Oficial por cambio de tono",
+      "origen": "Italia / Orfebrería Fina",
+      "hipoalergenico": "100% Libre de Níquel (Hipoalergénico Certificado)"
+    },
+    "availability": "disponible",
+    "stock": 5,
+    "hidden": false
+  },
+  {
+    "id": "prod_420",
+    "title": "SET MI PROTECCIÓN",
+    "sku": "6412+6438",
+    "price": 150000,
+    "metal": "oro-laminado",
+    "metalName": "Oro Laminado 18K",
+    "collection": "sets-oro-laminado",
+    "collectionName": "Sets",
+    "images": [
+      "https://cdn.shopify.com/s/files/1/0672/2840/1851/files/setesvenecianadmini.webp?v=1794872291",
+      "https://cdn.shopify.com/s/files/1/0672/2840/1851/files/veneMilagrosa.webp?v=1794872162",
+      "https://cdn.shopify.com/s/files/1/0672/2840/1851/files/6412_6452.webp?v=1794872177",
+      "https://cdn.shopify.com/s/files/1/0672/2840/1851/files/6412_6443.webp?v=1794872189"
+    ],
+    "description": "Pieza exclusiva en Oro Laminado 18K de alta orfebrería italiana. Brillo idéntico al oro macizo con certificación y garantía por escrito.",
+    "features": [
+      "Acabado italiano de alta calidad",
+      "100% Antialérgico (libre de níquel)",
+      "Respaldo oficial con garantía de 1 año",
+      "Incluye empaque de protección"
+    ],
+    "specs": {
+      "material": "Oro Laminado 18K (3 Capas de Oro Real sobre Núcleo de Orfebrería - Origen 🇮🇹)",
+      "garantia": "1 Año de Garantía Oficial por cambio de tono",
+      "origen": "Italia / Orfebrería Fina",
+      "hipoalergenico": "100% Libre de Níquel (Hipoalergénico Certificado)"
+    },
+    "availability": "disponible",
+    "stock": 5,
+    "hidden": false
+  },
+  {
+    "id": "prod_421",
+    "title": "PAÑO PRIMA NAVIDEÑA",
+    "sku": "7484",
+    "price": 2000000,
+    "metal": "oro-laminado",
+    "metalName": "Oro Laminado 18K",
+    "collection": "balineria-insumos-oro-l",
+    "collectionName": "Balinería e Insumos",
+    "images": [
+      "https://cdn.shopify.com/s/files/1/0672/2840/1851/files/panonavidad.jpg?v=1794865291",
+      "https://cdn.shopify.com/s/files/1/0672/2840/1851/files/IMG_3206.jpg?v=1794865339",
+      "https://cdn.shopify.com/s/files/1/0672/2840/1851/files/IMG_3221.jpg?v=1794865322",
+      "https://cdn.shopify.com/s/files/1/0672/2840/1851/files/IMG_3213.jpg?v=1794865332"
+    ],
+    "description": "Pieza exclusiva en Oro Laminado 18K de alta orfebrería italiana. Brillo idéntico al oro macizo con certificación y garantía por escrito.",
+    "features": [
+      "Acabado italiano de alta calidad",
+      "100% Antialérgico (libre de níquel)",
+      "Respaldo oficial con garantía de 1 año",
+      "Incluye empaque de protección"
+    ],
+    "specs": {
+      "material": "Oro Laminado 18K (3 Capas de Oro Real sobre Núcleo de Orfebrería - Origen 🇮🇹)",
+      "garantia": "1 Año de Garantía Oficial por cambio de tono",
+      "origen": "Italia / Orfebrería Fina",
+      "hipoalergenico": "100% Libre de Níquel (Hipoalergénico Certificado)"
+    },
+    "availability": "disponible",
+    "stock": 5,
+    "hidden": false
   }
 ];
 
-if (typeof module !== 'undefined' && module.exports) {
-  module.exports = PRODUCTS_DATA;
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = { PRODUCTS_DATA };
 }

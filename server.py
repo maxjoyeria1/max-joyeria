@@ -153,6 +153,8 @@ class MaxJoyeriaHandler(http.server.SimpleHTTPRequestHandler):
             self.handle_update_product()
         elif self.path == '/api/bulk-price':
             self.handle_bulk_price()
+        elif self.path == '/api/sync-supplier':
+            self.handle_sync_supplier()
         else:
             self.send_error(404, "Endpoint no encontrado")
 
